@@ -15,9 +15,11 @@
   const Bg = P.BackgroundAudio;
   Sound.hooks.onChange = on => {
     if (!Bg) return;
-    if (on) Bg.start({ title: L('眠りの音', 'Sleep Sounds'), text: L('再生中', 'Playing') }).catch(() => {});
+    if (on) Bg.start({ title: t('appName'), text: t('playing') }).catch(() => {});
     else Bg.stop().catch(() => {});
   };
+  // 言語を切り替えたら、通知の文字も書き直す
+  document.addEventListener('langchange', () => { if (Bg && Sound.playing) Sound.hooks.onChange(true); });
   // 通知の「停止」を押されたら止める
   if (Bg) Bg.addListener('stopRequested', () => Sound.stopAll());
 
@@ -51,10 +53,10 @@
   };
 
   const box = $('noAds'), btn = $('noAdsBtn'), msg = $('noAdsMsg');
-  btn.textContent = L('🎬 広告を見て 8 時間 広告なし', '🎬 Watch an ad for 8 hours ad-free');
   let msgTimer = null;
 
   function render() {
+    btn.textContent = t('noAds');
     const free = adFree();
     Ads.setBanner(!free);
     document.body.classList.toggle('has-banner', !free && Ads.available);
@@ -63,10 +65,12 @@
     if (free) {
       const min = Math.ceil((adFreeUntil - Date.now()) / 60000);
       const h = Math.floor(min / 60), m = min % 60;
-      msg.textContent = L(`広告なし: あと ${h} 時間 ${m} 分`, `Ad-free: ${h}h ${m}m left`);
+      msg.textContent = t('adFree', { h, m });
       msg.classList.remove('hidden');
     } else if (!msgTimer) {
       msg.classList.add('hidden');
+    } else {
+      msg.textContent = t('adFail');   // 言語を切り替えたときも、いまの言語で出す
     }
   }
 
@@ -79,7 +83,7 @@
       adFreeUntil = Date.now() + AD_FREE_MS;
       try { localStorage.setItem(KEY, String(adFreeUntil)); } catch (e) {}
     } else if (result === 'unavailable') {
-      msg.textContent = L('広告を読み込めませんでした。少し待ってからお試しください', 'Could not load an ad. Please try again later.');
+      msg.textContent = t('adFail');
       msg.classList.remove('hidden');
       clearTimeout(msgTimer);
       msgTimer = setTimeout(() => { msgTimer = null; render(); }, 4000);
@@ -89,5 +93,6 @@
 
   render();
   Ads.initDone.then(render);
+  document.addEventListener('langchange', render);
   setInterval(render, 30000);
 })();

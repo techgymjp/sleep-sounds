@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Âm thanh ngủ ngon</string>
+    <string name="title_activity_main">Âm thanh ngủ ngon</string>
+    <string name="playback_channel">Phát</string>
+    <string name="playback_title">Âm thanh ngủ ngon</string>
+    <string name="playback_text">Đang phát</string>
+    <string name="playback_stop">Dừng</string>
+</resources>

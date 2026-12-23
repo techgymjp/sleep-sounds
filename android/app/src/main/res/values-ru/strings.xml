@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Звуки для сна</string>
+    <string name="title_activity_main">Звуки для сна</string>
+    <string name="playback_channel">Воспроизведение</string>
+    <string name="playback_title">Звуки для сна</string>
+    <string name="playback_text">Воспроизведение</string>
+    <string name="playback_stop">Остановить</string>
+</resources>

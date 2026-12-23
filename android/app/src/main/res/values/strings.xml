@@ -1,14 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">眠りの音</string>
-    <string name="title_activity_main">眠りの音</string>
-    <string name="package_name">jp.techgym.sleepsounds</string>
-    <string name="custom_url_scheme">jp.techgym.sleepsounds</string>
+    <!-- 既定は英語。言語ごとの名前は values-<言語>/strings.xml（日本語は values-ja） -->
+    <string name="app_name">Sleep Sounds</string>
+    <string name="title_activity_main">Sleep Sounds</string>
+    <string name="playback_channel">Playback</string>
+    <string name="playback_title">Sleep Sounds</string>
+    <string name="playback_text">Playing</string>
+    <string name="playback_stop">Stop</string>
+    <string name="package_name" translatable="false">jp.techgym.sleepsounds</string>
+    <string name="custom_url_scheme" translatable="false">jp.techgym.sleepsounds</string>
     <!-- AdMob のアプリ ID（AdMob の Android アプリ「眠りの音」） -->
-    <string name="admob_app_id">ca-app-pub-6411535997477460~4330657393</string>
-    <!-- 再生中の通知 -->
-    <string name="playback_channel">再生中</string>
-    <string name="playback_title">眠りの音</string>
-    <string name="playback_text">再生中</string>
-    <string name="playback_stop">停止</string>
+    <string name="admob_app_id" translatable="false">ca-app-pub-6411535997477460~4330657393</string>
 </resources>

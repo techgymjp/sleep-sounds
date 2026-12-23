@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Schlafgeräusche</string>
+    <string name="title_activity_main">Schlafgeräusche</string>
+    <string name="playback_channel">Wiedergabe</string>
+    <string name="playback_title">Schlafgeräusche</string>
+    <string name="playback_text">Wird abgespielt</string>
+    <string name="playback_stop">Stopp</string>
+</resources>

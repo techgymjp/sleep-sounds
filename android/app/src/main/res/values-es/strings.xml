@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sonidos para dormir</string>
+    <string name="title_activity_main">Sonidos para dormir</string>
+    <string name="playback_channel">Reproducción</string>
+    <string name="playback_title">Sonidos para dormir</string>
+    <string name="playback_text">Reproduciendo</string>
+    <string name="playback_stop">Detener</string>
+</resources>

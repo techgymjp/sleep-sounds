@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Suara Tidur</string>
+    <string name="title_activity_main">Suara Tidur</string>
+    <string name="playback_channel">Pemutaran</string>
+    <string name="playback_title">Suara Tidur</string>
+    <string name="playback_text">Sedang diputar</string>
+    <string name="playback_stop">Hentikan</string>
+</resources>

@@ -10,7 +10,7 @@ h1{text-align:center;font-size:2rem;font-weight:300;letter-spacing:.12em;color:#
 .play-btn:hover{background:rgba(79,195,247,.28);transform:scale(1.06)}
 .play-btn.on{box-shadow:0 0 18px rgba(79,195,247,.45)}
 .vol-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:.35rem}
-.vol-wrap label{white-space:nowrap;font-size:.72rem;color:#3e6680;text-transform:uppercase;letter-spacing:.07em}
+.vol-wrap label{white-space:normal;word-break:keep-all;font-size:.72rem;color:#3e6680;text-transform:uppercase;letter-spacing:.07em}
 /* 波形の欄は画面が狭いと縮める（音量の欄の幅を残すため） */
 #vizCanvas{width:min(180px,32vw);height:auto;aspect-ratio:180/44;border-radius:8px;background:rgba(0,0,0,.25);flex-shrink:0}
 
@@ -77,6 +77,18 @@ footer .legal a:hover{text-decoration:underline}
   .timer-btn{font-size:.8rem;padding:.4rem .75rem}
   .grid{grid-template-columns:1fr}
 }
+
+/* 言語の切り替え */
+.lang-row{display:flex;justify-content:center;align-items:center;gap:.5rem;margin:-1rem 0 1.4rem;font-size:.8rem;color:#6a8fa8}
+.lang-row select{background:rgba(255,255,255,.06);color:#cfe3f2;border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:.3rem .6rem;font-size:.85rem}
+.lang-row select option{background:#0d1b2a;color:#d8e8f4}
+/* 文字が長い言語でも折り返して収める */
+.preset-btn,.timer-btn{white-space:normal}
+.card-title{min-width:0}
+.card-title span:last-child{overflow-wrap:anywhere}
+.param-lbl{gap:.6rem}
+.param-lbl span:first-child{min-width:0;overflow-wrap:anywhere}
+.param-val{flex-shrink:0}
 
 /* web-only:start */
 /* Web 版だけ: Google Play へのリンク（アプリ用のビルドでは取り除く） */

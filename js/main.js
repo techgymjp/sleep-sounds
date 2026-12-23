@@ -2,49 +2,51 @@
 // アプリだけの処理（広告・バックグラウンド再生・戻るボタン）は js/app.js
 
 // ── Module definitions ───────────────────────────────────────────────────────
+// name / desc / lbl は js/lang/<言語>.js のキー
 const MODS = [
-  { id:'binaural', icon:'🧠', name:L('バイノーラルビート','Binaural Beats'), desc:L('脳波を睡眠周波数へ誘導','Guides brainwaves toward sleep frequencies'), ac:'#9c6cf7',
+  { id:'binaural', icon:'🧠', name:'binaural', desc:'binauralDesc', ac:'#9c6cf7',
     params:[
-      {id:'baseFreq', lbl:L('ベース周波数','Base frequency'),                         min:80,  max:400, val:200, unit:'Hz'},
-      {id:'beatFreq', lbl:L('ビート周波数 (Delta推奨:2Hz)','Beat frequency (Delta: 2 Hz)'), min:0.5, max:8,   val:2,   step:.1, unit:'Hz'},
-      {id:'vol',      lbl:L('音量','Volume'),                                         min:0,   max:100, val:60,  unit:'%'},
+      {id:'baseFreq', lbl:'baseFreq', min:80,  max:400, val:200, unit:'Hz'},
+      {id:'beatFreq', lbl:'beatFreq', min:0.5, max:8,   val:2,   step:.1, unit:'Hz'},
+      {id:'vol',      lbl:'vol',      min:0,   max:100, val:60,  unit:'%'},
     ]},
-  { id:'rain',  icon:'🌧️', name:L('雨音','Rain'), desc:L('ポツポツ降る雨のしずく','Gentle raindrops'), ac:'#4fc3f7', noise:'rain',
+  { id:'rain',  icon:'🌧️', name:'rain', desc:'rainDesc', ac:'#4fc3f7', noise:'rain',
     params:[
-      {id:'intensity', lbl:L('雨の強さ','Intensity'),  min:0,   max:100,  val:65,  unit:'%'},
-      {id:'highpass',  lbl:L('音の細かさ','Fineness'), min:100, max:3000, val:400, unit:'Hz'},
+      {id:'intensity', lbl:'intensity', min:0,   max:100,  val:65,  unit:'%'},
+      {id:'highpass',  lbl:'highpass',  min:100, max:3000, val:400, unit:'Hz'},
     ]},
-  { id:'ocean', icon:'🌊', name:L('波音','Ocean Waves'), desc:L('寄せては返す波のリズム','The rhythm of rolling waves'), ac:'#26c6da', noise:'brown',
+  { id:'ocean', icon:'🌊', name:'ocean', desc:'oceanDesc', ac:'#26c6da', noise:'brown',
     params:[
-      {id:'speed', lbl:L('波の速さ','Wave speed'), min:.03, max:.5, val:.1, step:.01, unit:'Hz'},
-      {id:'vol',   lbl:L('音量','Volume'),         min:0,   max:100, val:60,            unit:'%'},
+      {id:'speed', lbl:'speed', min:.03, max:.5, val:.1, step:.01, unit:'Hz'},
+      {id:'vol',   lbl:'vol',   min:0,   max:100, val:60,            unit:'%'},
     ]},
-  { id:'fire',  icon:'🔥', name:L('焚き火','Campfire'), desc:L('炎のはぜる音','Crackling flames'), ac:'#ff8a50', noise:'fire',
+  { id:'fire',  icon:'🔥', name:'fire', desc:'fireDesc', ac:'#ff8a50', noise:'fire',
     params:[
-      {id:'vol',     lbl:L('音量','Volume'),                          min:0,   max:100,  val:50,  unit:'%'},
-      {id:'lowpass', lbl:L('温かさ（ローパス）','Warmth (low-pass)'), min:150, max:2500, val:700, unit:'Hz'},
+      {id:'vol',     lbl:'vol',     min:0,   max:100,  val:50,  unit:'%'},
+      {id:'lowpass', lbl:'lowpass', min:150, max:2500, val:700, unit:'Hz'},
     ]},
-  { id:'white', icon:'🌫️', name:L('ホワイトノイズ','White Noise'), desc:L('全周波数均等・雑音マスキング','Equal energy at all frequencies; masks noise'), ac:'#b0bec5', noise:'white',
-    params:[{id:'vol', lbl:L('音量','Volume'), min:0, max:100, val:35, unit:'%'}]},
-  { id:'pink',  icon:'💜', name:L('ピンクノイズ','Pink Noise'), desc:L('自然界に最も近いノイズ','The noise closest to nature'), ac:'#f48fb1', noise:'pink',
-    params:[{id:'vol', lbl:L('音量','Volume'), min:0, max:100, val:40, unit:'%'}]},
-  { id:'brown', icon:'🟤', name:L('ブラウンノイズ','Brown Noise'), desc:L('低周波・重厚な滝のような音','Deep, low rumble like a waterfall'), ac:'#a1887f', noise:'brown',
-    params:[{id:'vol', lbl:L('音量','Volume'), min:0, max:100, val:40, unit:'%'}]},
-  { id:'solfeggio', icon:'✨', name:L('ソルフェジオ','Solfeggio Drone'), desc:L('周波数が自動で上下するドローン','A drone that slowly drifts up and down'), ac:'#ffd54f',
+  { id:'white', icon:'🌫️', name:'white', desc:'whiteDesc', ac:'#b0bec5', noise:'white',
+    params:[{id:'vol', lbl:'vol', min:0, max:100, val:35, unit:'%'}]},
+  { id:'pink',  icon:'💜', name:'pink', desc:'pinkDesc', ac:'#f48fb1', noise:'pink',
+    params:[{id:'vol', lbl:'vol', min:0, max:100, val:40, unit:'%'}]},
+  { id:'brown', icon:'🟤', name:'brown', desc:'brownDesc', ac:'#a1887f', noise:'brown',
+    params:[{id:'vol', lbl:'vol', min:0, max:100, val:40, unit:'%'}]},
+  // id は前のまま（solfeggio）。表示名は宗教を連想させないよう「ゆらぎドローン」
+  { id:'solfeggio', icon:'✨', name:'drone', desc:'droneDesc', ac:'#ffd54f',
     params:[
-      {id:'freq',       lbl:L('中心周波数','Center frequency'), min:174, max:963, val:528,  unit:'Hz'},
-      {id:'vibratoD',   lbl:L('揺らぎ幅','Drift depth'),        min:1,   max:60,  val:18,   unit:'Hz'},
-      {id:'vibratoSpd', lbl:L('揺らぎ速さ','Drift speed'),      min:.02, max:.5,  val:.08,  step:.01, unit:'Hz'},
-      {id:'vol',        lbl:L('音量','Volume'),                 min:0,   max:100, val:30,   unit:'%'},
+      {id:'freq',       lbl:'freq',   min:174, max:963, val:528,  unit:'Hz'},
+      {id:'vibratoD',   lbl:'depth',  min:1,   max:60,  val:18,   unit:'Hz'},
+      {id:'vibratoSpd', lbl:'dspeed', min:.02, max:.5,  val:.08,  step:.01, unit:'Hz'},
+      {id:'vol',        lbl:'vol',    min:0,   max:100, val:30,   unit:'%'},
     ]},
 ];
 
 const PRESETS = [
-  {id:'sleep',    name:L('🌙 深い眠り','🌙 Deep Sleep'), mods:{binaural:{beatFreq:2,  vol:28},  brown:{vol:55}}},
-  {id:'meditate', name:L('🧘 瞑想','🧘 Meditation'),     mods:{binaural:{beatFreq:4.5,vol:32},  solfeggio:{freq:528,vol:22}, pink:{vol:20}}},
-  {id:'rain',     name:L('🌧️ 雨の夜','🌧️ Rainy Night'), mods:{rain:{intensity:70, highpass:700}, brown:{vol:30}}},
-  {id:'campfire', name:L('🔥 焚き火','🔥 Campfire'),     mods:{fire:{vol:55, lowpass:700}, brown:{vol:22}}},
-  {id:'ocean',    name:L('🌊 海辺','🌊 Seaside'),        mods:{ocean:{vol:65, speed:.1}, pink:{vol:18}}},
+  {id:'sleep',    name:'pSleep', mods:{binaural:{beatFreq:2,  vol:28},  brown:{vol:55}}},
+  {id:'meditate', name:'pRelax', mods:{binaural:{beatFreq:4.5,vol:32},  solfeggio:{freq:528,vol:22}, pink:{vol:20}}},
+  {id:'rain',     name:'pRain',  mods:{rain:{intensity:70, highpass:700}, brown:{vol:30}}},
+  {id:'campfire', name:'pFire',  mods:{fire:{vol:55, lowpass:700}, brown:{vol:22}}},
+  {id:'ocean',    name:'pSea',   mods:{ocean:{vol:65, speed:.1}, pink:{vol:18}}},
 ];
 
 const TIMERS = [0, 15, 30, 60, 90];
@@ -377,8 +379,8 @@ function showTimer() {
   if (!timerRemain && !timerHandle) { $('timerDisplay').textContent = ''; return; }
   const left = Math.round(timerLeftMs() / 1000);
   const m = Math.floor(left / 60), s = left % 60;
-  const paused = timerHandle ? '' : L('（停止中）', ' (paused)');
-  $('timerDisplay').textContent = `${L('残り','Left')} ${m}:${String(s).padStart(2,'0')}${paused}`;
+  const paused = timerHandle ? '' : ' ' + t('paused');
+  $('timerDisplay').textContent = `${t('left')} ${m}:${String(s).padStart(2,'0')}${paused}`;
 }
 
 function runTimer() {
@@ -439,7 +441,7 @@ function buildCard(def) {
 
   const head = document.createElement('div'); head.className = 'card-head';
   const title = document.createElement('div'); title.className = 'card-title';
-  title.innerHTML = `<span class="card-icon">${def.icon}</span><span>${def.name}</span>`;
+  title.innerHTML = `<span class="card-icon">${def.icon}</span><span data-k="${def.name}"></span>`;
   const tog = document.createElement('label'); tog.className = 'tog';
   const inp = document.createElement('input'); inp.type = 'checkbox'; inp.id = `tog-${def.id}`;
   const sl  = document.createElement('span'); sl.className = 'tog-sl';
@@ -459,7 +461,7 @@ function buildCard(def) {
   def.params.forEach(p => {
     const row = document.createElement('div'); row.className = 'param';
     const lbl = document.createElement('div'); lbl.className = 'param-lbl';
-    const lt = document.createElement('span'); lt.textContent = p.lbl;
+    const lt = document.createElement('span'); lt.dataset.k = p.lbl;
     const vt = document.createElement('span'); vt.className = 'param-val';
     vt.id = `v-${def.id}-${p.id}`; vt.textContent = fmt(p, p.val);
     lbl.append(lt, vt);
@@ -477,7 +479,7 @@ function buildCard(def) {
   });
 
   if (def.desc) {
-    const d = document.createElement('div'); d.className = 'card-desc'; d.textContent = def.desc;
+    const d = document.createElement('div'); d.className = 'card-desc'; d.dataset.k = def.desc;
     card.append(d);
   }
   return card;
@@ -568,16 +570,6 @@ $('masterVol').addEventListener('input', e => {
 
 
 // ── Build UI ─────────────────────────────────────────────────────────────────
-$('appTitle').textContent = L('🌙 眠りの音', '🌙 Sleep Sounds');
-$('masterLbl').textContent = L('マスター音量', 'Master volume');
-$('timerLbl').textContent = L('タイマー：', 'Timer:');
-$('footerNote').textContent = L('ヘッドフォン推奨（バイノーラルビート使用時）', 'Headphones recommended for binaural beats');
-// web-only:start
-if ($('storeLink')) $('storeLink').textContent = L('▶ Android アプリ版（Google Play）', '▶ Get the Android app (Google Play)');
-// web-only:end
-$('privacyLink').textContent = L('プライバシーポリシー', 'Privacy Policy');
-$('privacyLink').href = L('https://techgym.jp/privacy-policy/', 'https://techgym.jp/privacy-policy-en/');
-$('adPrivacyLink').textContent = L('広告の設定', 'Ad settings');
 if (window.APP_VERSION && window.APP_VERSION !== 'dev') $('buildInfo').textContent = window.APP_VERSION;
 
 const grid = $('grid');
@@ -586,7 +578,7 @@ MODS.forEach(d => grid.appendChild(buildCard(d)));
 const presetsEl = $('presets');
 PRESETS.forEach(p => {
   const btn = document.createElement('button');
-  btn.className = 'preset-btn'; btn.dataset.id = p.id; btn.textContent = p.name;
+  btn.className = 'preset-btn'; btn.dataset.id = p.id; btn.dataset.k = p.name;
   btn.addEventListener('click', () => applyPreset(p));
   presetsEl.appendChild(btn);
 });
@@ -595,10 +587,34 @@ TIMERS.forEach(min => {
   const b = document.createElement('button');
   b.className = 'timer-btn' + (min === 0 ? ' active' : '');
   b.dataset.min = min;
-  b.textContent = min === 0 ? L('なし', 'Off') : L(`${min}分`, `${min} min`);
   b.addEventListener('click', () => setTimer(min));
   $('timerRow').insertBefore(b, $('timerDisplay'));
 });
+
+// ── 言語 ─────────────────────────────────────────────────────────────────────
+// 画面の文字をいまの言語で書き直す（最初と、言語を切り替えたとき）
+const langSel = $('langSel');
+LANG_ORDER.forEach(code => {
+  const o = document.createElement('option');
+  o.value = code; o.textContent = LANGS[code].label;
+  langSel.appendChild(o);
+});
+langSel.addEventListener('change', () => setLang(langSel.value));
+
+function renderTexts() {
+  document.querySelectorAll('[data-k]').forEach(el => { el.textContent = t(el.dataset.k); });
+  $('appTitle').textContent = '🌙 ' + t('appName');
+  document.title = t('appName') + ' — Sleep Sound Generator';
+  document.querySelectorAll('.timer-btn').forEach(b => {
+    const min = +b.dataset.min;
+    b.textContent = min === 0 ? t('off') : t('min', { n: min });
+  });
+  $('privacyLink').href = LANG === 'ja' ? 'https://techgym.jp/privacy-policy/' : 'https://techgym.jp/privacy-policy-en/';
+  langSel.value = LANG;
+  showTimer();
+}
+renderTexts();
+document.addEventListener('langchange', renderTexts);
 
 // アプリ（js/app.js）と広告（js/ads.js）から使う
 window.Sound = {

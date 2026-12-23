@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">수면 사운드</string>
+    <string name="title_activity_main">수면 사운드</string>
+    <string name="playback_channel">재생</string>
+    <string name="playback_title">수면 사운드</string>
+    <string name="playback_text">재생 중</string>
+    <string name="playback_stop">정지</string>
+</resources>

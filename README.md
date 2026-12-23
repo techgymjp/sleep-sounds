@@ -1,12 +1,15 @@
 # 眠りの音 — Sleep Sound Generator
 
-雨音・波音・焚き火・ホワイト／ピンク／ブラウンノイズ・バイノーラルビート・ソルフェジオを重ねて、自分だけの睡眠用の音を作るアプリです。
+雨音・波音・焚き火・ホワイト／ピンク／ブラウンノイズ・バイノーラルビート・ゆらぎドローンを重ねて、自分だけの睡眠用の音を作るアプリです。
 音はすべて Web Audio API でその場で作っています（音声ファイルなし・オフラインで使える）。
 
 - 8 種類の音それぞれに、オン・オフと音量などの調整
-- プリセット: 深い眠り・瞑想・雨の夜・焚き火・海辺
+- プリセット: 深い眠り・リラックス・雨の夜・焚き火・海辺
 - おやすみタイマー（15 / 30 / 60 / 90 分。最後の 30 秒でフェードアウト）
-- 端末の言語が日本語なら日本語、それ以外は英語で表示
+- 15 言語（日本語・英語・スペイン語・ポルトガル語・ドイツ語・フランス語・イタリア語・韓国語・繁体字中国語・インドネシア語・ロシア語・ベトナム語・トルコ語・タイ語・アラビア語）
+  - 最初は端末の言語（対応していなければ英語）。タイトルの下の「🌐 言語」で切り替えられる（選んだ言語は保存）
+  - 画面の文字は `js/lang/<言語>.js`。アラビア語は右から左（`dir="rtl"`）
+  - Android のアプリ名・通知の文字は `android/app/src/main/res/values-<言語>/strings.xml`（既定の `values` は英語）
 
 ## Web 版
 
@@ -63,7 +66,10 @@ AdMob のアプリ ID は `android/app/src/main/res/values/strings.xml` の `adm
 
 手元で試すとき: `npm install` → `npm run android:sync` → `npm run android:open`（Android Studio が必要）。
 アイコンと起動画面は `icon.svg` から `scripts/make-assets.js` で `assets/` の元画像を作り、`npx @capacitor/assets generate --android` で生成しています。
-ストア用の画像と紹介文は `docs/store/`（`listing.md`）にあります。
+ストア用の画像と紹介文:
+- `docs/store/play/<ロケール>/screenshots/1.jpg〜4.jpg`（1080 × 1920）と `feature-graphic.png`（1024 × 500）… 15 言語分。`npm run build` のあと `FONT_DIR=<@fontsource のフォルダ> node scripts/store-play.js` で作り直せる
+- `docs/store/listings/listings.json` … 15 言語の掲載文の案（タイトル・簡単な説明・詳しい説明・スクリーンショットの見出し）
+- `docs/store/listing.md` … 日本語・英語の掲載文と Play Console で答えること（最初の公開のときのもの）
 
 ## ライセンス
 

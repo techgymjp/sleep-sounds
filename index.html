@@ -12,12 +12,17 @@
 <canvas id="stars"></canvas>
 <div class="wrap">
   <h1 id="appTitle">🌙 眠りの音</h1>
-  <p class="subtitle">Sleep Sound Generator</p>
+  <p class="subtitle" data-k="subtitle">Sleep Sound Generator</p>
+  <!-- 言語の切り替え（最初は端末の言語） -->
+  <div class="lang-row">
+    <label for="langSel">🌐 <span data-k="language">言語</span></label>
+    <select id="langSel"></select>
+  </div>
 
   <div class="master">
     <button class="play-btn" id="playBtn" aria-label="play">▶</button>
     <div class="vol-wrap">
-      <label id="masterLbl">マスター音量</label>
+      <label id="masterLbl" data-k="master">マスター音量</label>
       <input type="range" id="masterVol" min="0" max="100" value="70">
     </div>
     <canvas id="vizCanvas" width="180" height="44"></canvas>
@@ -26,7 +31,7 @@
   <div class="presets" id="presets"></div>
 
   <div class="timer-row" id="timerRow">
-    <span id="timerLbl">タイマー：</span>
+    <span id="timerLbl" data-k="timer">タイマー：</span>
     <span id="timerDisplay"></span>
   </div>
 
@@ -39,17 +44,33 @@
   <div class="grid" id="grid"></div>
   <footer>
     <!-- web-only -->
-    <a class="store-link" id="storeLink" href="https://play.google.com/store/apps/details?id=jp.techgym.sleepsounds" target="_blank" rel="noopener">▶ Android アプリ版（Google Play）</a>
+    <a class="store-link" id="storeLink" data-k="store" href="https://play.google.com/store/apps/details?id=jp.techgym.sleepsounds" target="_blank" rel="noopener">▶ Android アプリ版（Google Play）</a>
     <!-- /web-only -->
-    <div id="footerNote">ヘッドフォン推奨（バイノーラルビート使用時）</div>
+    <div id="footerNote" data-k="footer">ヘッドフォン推奨（バイノーラルビート使用時）</div>
     <div class="legal">
       <span id="buildInfo"></span>
-      <a id="privacyLink" href="https://techgym.jp/privacy-policy/" target="_blank" rel="noopener">プライバシーポリシー</a>
-      <span id="adPrivacy" class="hidden">｜<a href="#" id="adPrivacyLink">広告の設定</a></span>
+      <a id="privacyLink" data-k="privacy" href="https://techgym.jp/privacy-policy/" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <span id="adPrivacy" class="hidden">｜<a href="#" id="adPrivacyLink" data-k="adSettings">広告の設定</a></span>
     </div>
   </footer>
 </div>
 
+<!-- 画面の文字（言語ごと） -->
+<script src="js/lang/ja.js"></script>
+<script src="js/lang/en.js"></script>
+<script src="js/lang/es.js"></script>
+<script src="js/lang/pt.js"></script>
+<script src="js/lang/de.js"></script>
+<script src="js/lang/fr.js"></script>
+<script src="js/lang/it.js"></script>
+<script src="js/lang/ko.js"></script>
+<script src="js/lang/zh-TW.js"></script>
+<script src="js/lang/id.js"></script>
+<script src="js/lang/ru.js"></script>
+<script src="js/lang/vi.js"></script>
+<script src="js/lang/tr.js"></script>
+<script src="js/lang/th.js"></script>
+<script src="js/lang/ar.js"></script>
 <script src="js/i18n.js"></script>
 <script src="js/ads-config.js"></script>
 <script src="js/build-info.js"></script>

@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Uyku Sesleri</string>
+    <string name="title_activity_main">Uyku Sesleri</string>
+    <string name="playback_channel">Oynatma</string>
+    <string name="playback_title">Uyku Sesleri</string>
+    <string name="playback_text">Çalıyor</string>
+    <string name="playback_stop">Durdur</string>
+</resources>
