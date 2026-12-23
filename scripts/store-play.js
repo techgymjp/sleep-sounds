@@ -117,16 +117,15 @@ ${fontLinks.map(h => `<link rel="stylesheet" href="${h}">`).join('')}
   h1 span+span{font-size:.72em;font-weight:400;color:#8fc8e6;margin-top:.25em}
 </style></head><body><img src="${icon}"><h1 id="t">${titleHtml}</h1></body></html>`);
     await f.evaluate(() => document.fonts.ready);
-    // 1 行ずつに収まる大きさにする（収まらなければ 2 行まで）
+    // 名前は 1 行、2 行目（- や : のあと）は 2 行までに収まる大きさにする
     await f.evaluate(() => {
       const h = document.getElementById('t');
-      const spans = [...h.children];
+      const [a, b] = h.children;
       const lines = el => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight));
+      const fit = () => lines(a) <= (b ? 1 : 2) && (!b || lines(b) <= 2) && h.scrollWidth <= h.clientWidth;
       let size = 66;
-      const fit = max => spans.every(sp => lines(sp) <= max) && h.scrollWidth <= h.clientWidth;
       h.style.fontSize = size + 'px';
-      while (size > 44 && !fit(1)) { size -= 2; h.style.fontSize = size + 'px'; }
-      while (size > 30 && !fit(2)) { size -= 2; h.style.fontSize = size + 'px'; }
+      while (size > 32 && !fit()) { size -= 2; h.style.fontSize = size + 'px'; }
     });
     await f.waitForTimeout(200);
     await f.screenshot({ path: path.join(dir, 'feature-graphic.png') });
