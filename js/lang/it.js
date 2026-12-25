@@ -50,6 +50,12 @@
     "pRelax": "🍃 Relax",
     "pRain": "🌧️ Notte di pioggia",
     "pFire": "🔥 Falò",
-    "pSea": "🌊 Al mare"
+    "pSea": "🌊 Al mare",
+    "share": "🔗 Condividi questo suono",
+    "shareText": "Ho dormito benissimo con questo suono 🌙 {mix}",
+    "copyLink": "Copia link",
+    "copied": "Copiato",
+    "shareMore": "Altro",
+    "sharedHint": "Qualcuno ti ha condiviso questo mix. Tocca ▶ per ascoltarlo."
   }
 };

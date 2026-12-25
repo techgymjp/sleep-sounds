@@ -50,6 +50,12 @@
     "pRelax": "🍃 휴식",
     "pRain": "🌧️ 비 오는 밤",
     "pFire": "🔥 모닥불",
-    "pSea": "🌊 바닷가"
+    "pSea": "🌊 바닷가",
+    "share": "🔗 이 소리 공유하기",
+    "shareText": "이 소리로 푹 잤어요 🌙 {mix}",
+    "copyLink": "링크 복사",
+    "copied": "복사했습니다",
+    "shareMore": "더보기",
+    "sharedHint": "공유받은 소리입니다. ▶를 누르면 재생됩니다."
   }
 };

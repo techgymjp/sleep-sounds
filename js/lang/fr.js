@@ -50,6 +50,12 @@
     "pRelax": "🍃 Détente",
     "pRain": "🌧️ Nuit de pluie",
     "pFire": "🔥 Feu de camp",
-    "pSea": "🌊 Bord de mer"
+    "pSea": "🌊 Bord de mer",
+    "share": "🔗 Partager ce son",
+    "shareText": "J’ai très bien dormi avec ce son 🌙 {mix}",
+    "copyLink": "Copier le lien",
+    "copied": "Copié",
+    "shareMore": "Plus",
+    "sharedHint": "Ce mélange a été partagé avec vous. Touchez ▶ pour l’écouter."
   }
 };

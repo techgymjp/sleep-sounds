@@ -28,7 +28,22 @@
     <canvas id="vizCanvas" width="180" height="44"></canvas>
   </div>
 
+  <!-- シェアされた URL で開いたときの案内 -->
+  <div class="shared-hint hidden" id="sharedHint" data-k="sharedHint"></div>
+
   <div class="presets" id="presets"></div>
+
+  <!-- この音をシェア（js/share.js）。Web 版は X・LINE・コピー、アプリは端末の共有メニュー -->
+  <div class="share-row">
+    <button class="share-btn" id="shareBtn" data-k="share">🔗 この音をシェア</button>
+    <div class="share-panel hidden" id="sharePanel">
+      <button class="share-opt" id="shareX">𝕏</button>
+      <button class="share-opt" id="shareLine">LINE</button>
+      <button class="share-opt" id="shareCopy" data-k="copyLink">リンクをコピー</button>
+      <button class="share-opt hidden" id="shareMore" data-k="shareMore">その他</button>
+    </div>
+    <span class="share-msg hidden" id="shareMsg"></span>
+  </div>
 
   <div class="timer-row" id="timerRow">
     <span id="timerLbl" data-k="timer">タイマー：</span>
@@ -75,6 +90,7 @@
 <script src="js/ads-config.js"></script>
 <script src="js/build-info.js"></script>
 <script src="js/main.js"></script>
+<script src="js/share.js"></script>
 <script src="js/ads.js"></script>
 <script src="js/app.js"></script>
 </body>

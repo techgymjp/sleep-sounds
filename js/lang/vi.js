@@ -50,6 +50,12 @@
     "pRelax": "🍃 Thư giãn",
     "pRain": "🌧️ Đêm mưa",
     "pFire": "🔥 Lửa trại",
-    "pSea": "🌊 Bờ biển"
+    "pSea": "🌊 Bờ biển",
+    "share": "🔗 Chia sẻ âm thanh này",
+    "shareText": "Ngủ rất ngon với âm thanh này 🌙 {mix}",
+    "copyLink": "Sao chép liên kết",
+    "copied": "Đã sao chép",
+    "shareMore": "Khác",
+    "sharedHint": "Đây là bản phối được chia sẻ. Nhấn ▶ để nghe."
   }
 };

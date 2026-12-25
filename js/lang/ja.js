@@ -50,6 +50,12 @@
     "pRelax": "🍃 リラックス",
     "pRain": "🌧️ 雨の夜",
     "pFire": "🔥 焚き火",
-    "pSea": "🌊 海辺"
+    "pSea": "🌊 海辺",
+    "share": "🔗 この音をシェア",
+    "shareText": "この音でよく眠れました 🌙 {mix}",
+    "copyLink": "リンクをコピー",
+    "copied": "コピーしました",
+    "shareMore": "その他",
+    "sharedHint": "シェアされた音です。▶ を押すと流れます"
   }
 };

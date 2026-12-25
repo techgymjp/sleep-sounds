@@ -50,6 +50,12 @@
     "pRelax": "🍃 Relax",
     "pRain": "🌧️ Rainy Night",
     "pFire": "🔥 Campfire",
-    "pSea": "🌊 Seaside"
+    "pSea": "🌊 Seaside",
+    "share": "🔗 Share this sound",
+    "shareText": "I slept so well with this sound 🌙 {mix}",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "shareMore": "More",
+    "sharedHint": "Someone shared this mix with you. Tap ▶ to play."
   }
 };

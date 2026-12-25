@@ -505,6 +505,34 @@ function applyPreset(preset) {
     b.classList.toggle('active', b.dataset.id === preset.id));
 }
 
+// シェアされた URL の音を、鳴らさずに画面へ並べる（js/share.js から使う）
+//   mix … { 音の id: { つまみの id: 値 } }、vol … マスター音量（0〜100）
+function loadMix(mix, vol) {
+  MODS.forEach(d => { stopMod(d); active[d.id] = false; });
+  for (const [mid, vals] of Object.entries(mix)) {
+    const def = MODS.find(d => d.id === mid); if (!def) continue;
+    def.params.forEach(pd => {
+      if (!(pd.id in vals)) return;
+      const v = Math.min(pd.max, Math.max(pd.min, vals[pd.id]));
+      params[mid][pd.id] = v;
+      $(`r-${mid}-${pd.id}`).value = v;
+      $(`v-${mid}-${pd.id}`).textContent = fmt(pd, v);
+    });
+    active[mid] = true;
+  }
+  MODS.forEach(syncCard);
+  if (vol != null) $('masterVol').value = Math.min(100, Math.max(0, vol));
+  const p = matchPreset();
+  document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', !!p && b.dataset.id === p.id));
+}
+
+// いまの組み合わせがプリセットと同じなら、そのプリセット
+function matchPreset() {
+  const on = MODS.filter(d => active[d.id]).map(d => d.id).sort().join();
+  return PRESETS.find(p => Object.keys(p.mods).sort().join() === on &&
+    Object.entries(p.mods).every(([mid, o]) => Object.entries(o).every(([k, v]) => params[mid][k] === v))) || null;
+}
+
 // ── Master play button ───────────────────────────────────────────────────────
 $('playBtn').addEventListener('click', () => {
   if (playing) { pausePlayback(); return; }
@@ -625,4 +653,11 @@ window.Sound = {
   // 全画面広告を出しているあいだだけ音を止める
   suspend() { if (ctx) ctx.suspend(); },
   resume() { if (ctx && playing) ctx.resume(); },
+  // シェア（js/share.js）から使う
+  get mods() { return MODS; },
+  get active() { return active; },
+  get params() { return params; },
+  get masterVol() { return +$('masterVol').value; },
+  loadMix,
+  matchPreset,
 };

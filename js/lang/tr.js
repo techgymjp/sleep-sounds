@@ -50,6 +50,12 @@
     "pRelax": "🍃 Rahatla",
     "pRain": "🌧️ Yağmurlu gece",
     "pFire": "🔥 Kamp ateşi",
-    "pSea": "🌊 Deniz kenarı"
+    "pSea": "🌊 Deniz kenarı",
+    "share": "🔗 Bu sesi paylaş",
+    "shareText": "Bu sesle çok iyi uyudum 🌙 {mix}",
+    "copyLink": "Bağlantıyı kopyala",
+    "copied": "Kopyalandı",
+    "shareMore": "Diğer",
+    "sharedHint": "Bu karışım seninle paylaşıldı. Dinlemek için ▶ simgesine dokun."
   }
 };

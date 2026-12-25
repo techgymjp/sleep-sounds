@@ -50,6 +50,12 @@
     "pRelax": "🍃 Relaxar",
     "pRain": "🌧️ Noite de chuva",
     "pFire": "🔥 Fogueira",
-    "pSea": "🌊 Praia"
+    "pSea": "🌊 Praia",
+    "share": "🔗 Compartilhar este som",
+    "shareText": "Dormi muito bem com este som 🌙 {mix}",
+    "copyLink": "Copiar link",
+    "copied": "Copiado",
+    "shareMore": "Mais",
+    "sharedHint": "Compartilharam esta mistura com você. Toque em ▶ para ouvir."
   }
 };

@@ -50,6 +50,12 @@
     "pRelax": "🍃 放鬆",
     "pRain": "🌧️ 雨夜",
     "pFire": "🔥 營火",
-    "pSea": "🌊 海邊"
+    "pSea": "🌊 海邊",
+    "share": "🔗 分享這個聲音",
+    "shareText": "聽著這個聲音睡得好好 🌙 {mix}",
+    "copyLink": "複製連結",
+    "copied": "已複製",
+    "shareMore": "更多",
+    "sharedHint": "這是別人分享的聲音，按 ▶ 即可播放。"
   }
 };

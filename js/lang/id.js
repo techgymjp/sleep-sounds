@@ -50,6 +50,12 @@
     "pRelax": "🍃 Santai",
     "pRain": "🌧️ Malam hujan",
     "pFire": "🔥 Api unggun",
-    "pSea": "🌊 Tepi pantai"
+    "pSea": "🌊 Tepi pantai",
+    "share": "🔗 Bagikan suara ini",
+    "shareText": "Tidur nyenyak banget dengan suara ini 🌙 {mix}",
+    "copyLink": "Salin tautan",
+    "copied": "Disalin",
+    "shareMore": "Lainnya",
+    "sharedHint": "Ini campuran suara yang dibagikan. Ketuk ▶ untuk memutar."
   }
 };

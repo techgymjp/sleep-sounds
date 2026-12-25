@@ -50,6 +50,12 @@
     "pRelax": "🍃 Entspannen",
     "pRain": "🌧️ Regennacht",
     "pFire": "🔥 Lagerfeuer",
-    "pSea": "🌊 Am Meer"
+    "pSea": "🌊 Am Meer",
+    "share": "🔗 Diesen Klang teilen",
+    "shareText": "Mit diesem Klang habe ich super geschlafen 🌙 {mix}",
+    "copyLink": "Link kopieren",
+    "copied": "Kopiert",
+    "shareMore": "Mehr",
+    "sharedHint": "Diese Mischung wurde mit dir geteilt. Tippe auf ▶ zum Abspielen."
   }
 };

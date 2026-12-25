@@ -90,6 +90,16 @@ footer .legal a:hover{text-decoration:underline}
 .param-lbl span:first-child{min-width:0;overflow-wrap:anywhere}
 .param-val{flex-shrink:0}
 
+/* この音をシェア */
+.share-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.5rem;margin:-.6rem 0 1.4rem}
+.share-btn{background:rgba(79,195,247,.12);color:#bfe6fa;border:1px solid rgba(79,195,247,.45);border-radius:999px;padding:.45rem 1.1rem;font-size:.85rem;cursor:pointer}
+.share-panel{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;width:100%}
+.share-opt{background:rgba(255,255,255,.06);color:#d8e8f4;border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:.4rem .9rem;font-size:.8rem;cursor:pointer}
+.share-opt#shareLine{color:#06c755;border-color:rgba(6,199,85,.5)}
+.share-panel.hidden,.share-opt.hidden,.share-msg.hidden,.shared-hint.hidden{display:none}
+.share-msg{font-size:.78rem;color:#8fd3f0}
+.shared-hint{margin:-.4rem auto 1rem;max-width:520px;text-align:center;font-size:.85rem;color:#e8f6ff;background:rgba(79,195,247,.14);border:1px solid rgba(79,195,247,.4);border-radius:12px;padding:.6rem .9rem}
+
 /* web-only:start */
 /* Web 版だけ: Google Play へのリンク（アプリ用のビルドでは取り除く） */
 .store-link{display:inline-block;margin-bottom:1rem;padding:.55rem 1.2rem;border-radius:22px;border:1px solid rgba(79,195,247,.45);background:rgba(79,195,247,.1);color:#4fc3f7;font-size:.88rem;text-decoration:none}
