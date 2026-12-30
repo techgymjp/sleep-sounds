@@ -12,12 +12,13 @@ const root = path.join(__dirname, '..');
 const out = path.join(root, 'www');
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out);
-for (const item of ['index.html', 'css', 'js', 'icon.svg']) {
+const app = process.argv.includes('--app');
+// ogp.jpg は Web 版だけ（シェアしたときのカードの画像）
+for (const item of ['index.html', 'css', 'js', 'icon.svg', ...(app ? [] : ['ogp.jpg'])]) {
   const src = path.join(root, item);
   if (fs.existsSync(src)) fs.cpSync(src, path.join(out, item), { recursive: true });
 }
 
-const app = process.argv.includes('--app');
 if (app) {
   const strip = {
     '.html': /[ \t]*<!-- web-only -->[\s\S]*?<!-- \/web-only -->[ \t]*\n?/g,
